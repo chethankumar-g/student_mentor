@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from ..models import db, Mentor, StudentAssignmentMap, Student, Assignment
+from ..models import db, Mentor, Student
 
 mentor_bp = Blueprint('mentor_bp', __name__)
 
@@ -14,16 +14,16 @@ def create_student():
 
 @mentor_bp.route('/mentors/<int:mentor_id>/assignments', methods=['GET'])
 def get_assignments_for_mentor(mentor_id):
-    mappings = StudentAssignmentMap.query.filter_by(mentor_id=mentor_id).all()
+    mappings = Student.query.filter_by(mentor_id=mentor_id).all()
     assignments = []
     for map in mappings:
-        student = Student.query.get(map.student_id)
+        student = Student.query.get(map.id)
         for a in student.assignments:
             assignments.append({
                 'student_name': student.name,
                 'title': a.title,
                 'content': a.content,
-                'status': a.status
+                'student_id': student.id
             })
     return jsonify({'assignments': assignments})
 

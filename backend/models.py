@@ -1,8 +1,4 @@
-# models.py
-
-from flask_sqlalchemy import SQLAlchemy
-
-db = SQLAlchemy()
+from . import db
 
 class Mentor(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -22,5 +18,3 @@ class Assignment(db.Model):
     title = db.Column(db.String(200))
     content = db.Column(db.Text)
     student_id = db.Column(db.Integer, db.ForeignKey('student.id'), nullable=False)
-
-
